@@ -25,7 +25,7 @@ function sumColumn(filePath, columnName) {
         .filter((row) => row.trim())
         .reduce((total, row) => total + Number(row.split(",")[index]), 0);
 
-      console.log(`The Sum of ${columnName} is ${sum}`);
+      console.log(`# The Sum of ${columnName} is ${sum}`);
       return sum;
     })
     .catch((error) => {
