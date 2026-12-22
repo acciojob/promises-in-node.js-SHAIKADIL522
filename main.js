@@ -1,11 +1,31 @@
 const fs = require('fs');
 
 function readFile(filePath) {
-  // TODO: Return a promise that resolves to the contents of the file
+  return fs.promises.readFile(filePath, 'utf8');
 }
 
 function sumColumn(filePath, columnName) {
-  // TODO: Use readFile and promises to calculate the sum of the values in the specified column
+  return readFile(filePath)
+    .then((data) => {
+      if (!data.trim()) {
+        throw new Error('CSV file is empty');
+      }
+
+      const [header, ...rows] = data.trim().split(/\r?\n/);
+      const index = header.split(',').map((h) => h.trim()).indexOf(columnName);
+
+      if (index === -1) {
+        throw new Error(`Column '${columnName}' not found in the CSV.`);
+      }
+
+      const sum = rows
+        .filter((row) => row.trim())
+        .reduce((total, row) => total + Number(row.split(',')[index]), 0);
+
+      console.log(`The Sum of ${columnName} is ${sum}`);
+      return sum;
+    })
+    .catch((error) => console.log(error.message));
 }
 
-// TODO: Call sumColumn with the command-line arguments and log the result to the console
+module.exports = { readFile, sumColumn };
