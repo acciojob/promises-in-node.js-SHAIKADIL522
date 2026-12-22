@@ -18,7 +18,8 @@ function sumColumn(filePath, columnName) {
         .indexOf(columnName);
 
       if (index === -1) {
-        throw new Error(`Column '${columnName}' not found in the CSV.`);
+        console.log(`Column '${columnName}' not found in the CSV.`);
+        return;
       }
 
       const sum = rows
